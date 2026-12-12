@@ -1,9 +1,6 @@
 {
-    "name": "TeX Live",
-    "dockerFile": "./Dockerfile",
-    "remoteUser": "ubuntu",
-    "workspaceFolder": "/workdir",
-    "workspaceMount": "source=${localWorkspaceFolder},target=/workdir,type=bind,consistency=cached",
+    "name": "TeX Live 2025",
+    "image": "texlive/texlive:TL2025-historic",
     "customizations": {
         "vscode": {
             "settings": {},

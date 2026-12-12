@@ -6,5 +6,4 @@
 # See https://latexindentpl.readthedocs.io/en/latest/sec-indent-config-and-settings.html.
 
 paths:
-- /workdir/.latexindentrc.yaml
-- /root/.latexindentrc.yaml
+  - .latexindentrc.yaml
