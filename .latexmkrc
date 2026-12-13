@@ -17,5 +17,5 @@ $max_repeat = 5;
 # dvi -> pdf
 $pdf_mode = 3;
 
-# preview update
-$pdf_update_method = 4;
+# # preview update
+# $pdf_update_method = 4;
