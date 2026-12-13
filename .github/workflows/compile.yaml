@@ -9,7 +9,7 @@ on:
         type: string
 
 env:
-  IMAGE_NAME: ghcr.io/mo-mo-666/latex-ubuntu:latest
+  IMAGE_NAME: texlive/texlive:TL2025-historic
   FILE_PATH: ${{ github.event.inputs.path }}
 
 jobs:
@@ -22,9 +22,6 @@ jobs:
         with:
           submodules: 'recursive'
 
-      - name: set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-
       - name: Pull Docker image
         run: docker pull $IMAGE_NAME
 
@@ -32,15 +29,13 @@ jobs:
         run: |
           mkdir -p ${{ github.workspace }}/gh-output
           docker run --rm \
-            -v ${{ github.workspace }}:/workdir \
-            -w /workdir/$(dirname $FILE_PATH) \
-            $IMAGE_NAME \
-            sh -c "latexmk -f -r /workdir/.latexmkrc -output-directory=/workdir/gh-output $(basename $FILE_PATH)"
-        continue-on-error: true # skip error of Failure to make 'samples.dvi'
+            -v "${{ github.workspace }}:/workspaces" \
+            -w "/workspaces/$(dirname "$FILE_PATH")" \
+            "$IMAGE_NAME" \
+            latexmk -r /workspaces/.latexmkrc -outdir=/workspaces/gh-output "$(basename "$FILE_PATH")"
 
       - name: Upload PDF file
         uses: actions/upload-artifact@v4
         with:
           name: compiled
-          path: |
-            ${{ github.workspace }}/gh-output
+          path: ${{ github.workspace }}/gh-output
