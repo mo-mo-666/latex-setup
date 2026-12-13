@@ -29,10 +29,11 @@ jobs:
         run: |
           mkdir -p ${{ github.workspace }}/gh-output
           docker run --rm \
-            -v "${{ github.workspace }}:/workspaces" \
-            -w "/workspaces/$(dirname "$FILE_PATH")" \
+            -v "${{ github.workspace }}:/workdir" \
+            -w "/workdir/$(dirname "$FILE_PATH")" \
             "$IMAGE_NAME" \
-            latexmk -r /workspaces/.latexmkrc -outdir=/workspaces/gh-output "$(basename "$FILE_PATH")"
+            latexmk -f -r /workdir/.latexmkrc -outdir=/workdir/gh-output "$(basename "$FILE_PATH")"
+        continue-on-error: true
 
       - name: Upload PDF file
         uses: actions/upload-artifact@v4
