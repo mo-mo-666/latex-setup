@@ -1,7 +1,7 @@
 #!/usr/bin/env perl
 
 # uplatex
-$latex = 'uplatex -synctex=1 -interaction=nonstopmode -file-line-error %O %S';
+$latex = 'uplatex %O -kanji=utf8 -no-guess-input-enc -file-line-error -synctex=1 -interaction=nonstopmode %S';
 
 # upbibtex
 $bibtex = 'upbibtex';
