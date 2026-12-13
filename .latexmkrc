@@ -1,7 +1,7 @@
 #!/usr/bin/env perl
 
 # uplatex
-$latex = 'ptex2pdf -u -l -ot -kanji=utf8 -interaction=nonstopmode -file-line-error';
+$latex = 'uplatex -synctex=1 -interaction=nonstopmode -file-line-error %O %S';
 
 # upbibtex
 $bibtex = 'upbibtex';
